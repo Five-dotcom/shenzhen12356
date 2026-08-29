@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深圳市心理援助热线</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+
+        .topbar {
+            background-color: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid #e6ecef;
+        }
+
+        .topbar-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #183d52;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-left: 58px;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #43515b;
+            padding: 28px 0 25px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #183d52;
+            border-bottom-color: #8baab8;
+        }
+
+        .nav a.active {
+            color: #183d52;
+            font-weight: 600;
+            border-bottom-color: #527f93;
+        }
+
+        .login-link {
+            margin-left: auto;
+            font-size: 13px;
+            color: #8b969d;
+            transition: 0.2s ease;
+        }
+
+        .login-link:hover {
+            color: #405867;
+        }
+
+        /* 主视觉 */
+
+        .hero {
+            margin-top: 34px;
+            min-height: 470px;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            background:
+                linear-gradient(125deg, #163b50 0%, #285e73 52%, #7ea4af 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            min-height: 470px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 62px;
+            color: white;
+        }
+
+        .hero-kicker {
+            font-size: 14px;
+            letter-spacing: 0.16em;
+            opacity: 0.72;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 48px;
+            line-height: 1.2;
+            font-weight: 650;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-subtitle {
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.84;
+        }
+
+        /* 声音波纹 */
+
+        .sound-wave {
+            position: absolute;
+            right: 90px;
+            top: 85px;
+            width: 420px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0.27;
+            transform: rotate(-4deg);
+        }
+
+        .sound-wave span {
+            display: block;
+            width: 8px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .sound-wave span:nth-child(1) {
+            height: 28px;
+        }
+
+        .sound-wave span:nth-child(2) {
+            height: 54px;
+        }
+
+        .sound-wave span:nth-child(3) {
+            height: 96px;
+        }
+
+        .sound-wave span:nth-child(4) {
+            height: 148px;
+        }
+
+        .sound-wave span:nth-child(5) {
+            height: 192px;
+        }
+
+        .sound-wave span:nth-child(6) {
+            height: 130px;
+        }
+
+        .sound-wave span:nth-child(7) {
+            height: 76px;
+        }
+
+        .sound-wave span:nth-child(8) {
+            height: 116px;
+        }
+
+        .sound-wave span:nth-child(9) {
+            height: 176px;
+        }
+
+        .sound-wave span:nth-child(10) {
+            height: 132px;
+        }
+
+        .sound-wave span:nth-child(11) {
+            height: 72px;
+        }
+
+        .sound-wave span:nth-child(12) {
+            height: 38px;
+        }
+
+        /* 城市轮廓 */
+
+        .cityline {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 58%;
+            height: 165px;
+            opacity: 0.2;
+        }
+
+        .building {
+            position: absolute;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .building:nth-child(1) {
+            right: 20px;
+            width: 48px;
+            height: 90px;
+        }
+
+        .building:nth-child(2) {
+            right: 78px;
+            width: 72px;
+            height: 128px;
+        }
+
+        .building:nth-child(3) {
+            right: 160px;
+            width: 52px;
+            height: 70px;
+        }
+
+        .building:nth-child(4) {
+            right: 225px;
+            width: 88px;
+            height: 150px;
+        }
+
+        .building:nth-child(5) {
+            right: 325px;
+            width: 55px;
+            height: 108px;
+        }
+
+        .building:nth-child(6) {
+            right: 392px;
+            width: 72px;
+            height: 82px;
+        }
+
+        .building:nth-child(7) {
+            right: 475px;
+            width: 46px;
+            height: 125px;
+        }
+
+        /* 内容区域 */
+
+        .section {
+            margin-top: 58px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 650;
+            color: #193c50;
+        }
+
+        .section-heading a {
+            font-size: 14px;
+            color: #839199;
+        }
+
+        /* 留白展示区 */
+
+        .empty-panel {
+            min-height: 190px;
+            border-radius: 20px;
+            background-color: white;
+            border: 1px solid #e7edef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .empty-panel::after {
+            content: "";
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 26px;
+            height: 1px;
+            background-color: #f0f3f4;
+        }
+
+        /* 首页工作动态 */
+
+        .home-news-list {
+            background-color: white;
+            border: 1px solid #e7edef;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .home-news-item {
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 30px;
+            align-items: center;
+            padding: 24px 28px;
+            border-bottom: 1px solid #edf1f3;
+            transition: 0.2s ease;
+        }
+
+        .home-news-item:last-child {
+            border-bottom: none;
+        }
+
+        .home-news-item:hover {
+            background-color: #f8fafb;
+        }
+
+        .home-news-tag {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background-color: #e8f0f3;
+            color: #52788a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .home-news-item h3 {
+            margin: 0;
+            color: #193f52;
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .home-news-date {
+            text-align: right;
+            color: #95a1a7;
+            font-size: 13px;
+        }
+        
+        /* 导航入口 */
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .portal-card {
+            min-height: 150px;
+            background-color: white;
+            border: 1px solid #e6ecef;
+            border-radius: 20px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.22s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(25, 60, 80, 0.08);
+            border-color: #d3e0e5;
+        }
+
+        .portal-title {
+            font-size: 19px;
+            font-weight: 620;
+            color: #193c50;
+        }
+
+        .portal-arrow {
+            color: #95a5ad;
+            font-size: 20px;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 70px;
+            border-top: 1px solid #e1e8eb;
+            padding: 34px 0 42px;
+            color: #849198;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-name {
+            color: #61727b;
+        }
+
+        /* 小屏幕适配 */
+
+        @media (max-width: 900px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 18px 0;
+                gap: 16px;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                order: 3;
+                gap: 20px;
+                overflow-x: auto;
+            }
+
+            .nav a {
+                padding: 5px 0 10px;
+                white-space: nowrap;
+            }
+
+            .hero {
+                min-height: 420px;
+            }
+
+            .hero-content {
+                min-height: 420px;
+                padding: 38px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .sound-wave {
+                right: -70px;
+                transform: scale(0.75);
+            }
+
+            .portal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="page-container topbar-inner">
+
+            <div class="brand">
+                深圳市心理援助热线
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="active">首页</a>
+                <a href="about.html">热线介绍</a>
+                <a href="news/index.html">工作动态</a>
+                <a href="science.html">心理科普</a>
+                <a href="#">资料中心</a>
+            </nav>
+
+            <a href="#" class="login-link">
+                内部登录
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <section class="hero">
+
+            <div class="sound-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="cityline">
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+                <div class="building"></div>
+            </div>
+
+            <div class="hero-content">
+
+                <div class="hero-kicker">
+                    SHENZHEN PSYCHOLOGICAL ASSISTANCE HOTLINE
+                </div>
+
+                <h1>
+                    深圳市心理援助热线
+                </h1>
+
+                <div class="hero-subtitle">
+                    24小时心理援助服务
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>工作动态</h2>
+                <a href="news/index.html">更多 →</a>
+            </div>
+
+            <div class="home-news-list">
+
+                <a href="news/news-fourization.html" class="home-news-item">
+
+                    <div>
+                        <div class="home-news-tag">
+                            体系建设
+                        </div>
+
+                        <h3>
+                            广东省深圳市热线聚焦“四化”目标，筑牢全民心理健康防护网
+                        </h3>
+                    </div>
+
+                    <div class="home-news-date">
+                        2026.06
+                    </div>
+
+                </a>
+
+
+                <a href="news/news-integration.html" class="home-news-item">
+
+                    <div>
+                        <div class="home-news-tag">
+                            重要公告
+                        </div>
+
+                        <h3>
+                            深圳市12356心理援助热线正式并入广东省12356心理援助热线
+                        </h3>
+                    </div>
+
+                    <div class="home-news-date">
+                        2026.05.28
+                    </div>
+
+                </a>
+
+
+                <a href="news/news-2025-review.html" class="home-news-item">
+
+                    <div>
+                        <div class="home-news-tag">
+                            年度回顾
+                        </div>
+
+                        <h3>
+                            先行者的答卷：深圳市12356心理援助热线的创新实践与路径探索
+                        </h3>
+                    </div>
+
+                    <div class="home-news-date">
+                        2025.12
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>心理科普</h2>
+                <a href="#">更多 →</a>
+            </div>
+
+            <div class="empty-panel"></div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>快速入口</h2>
+            </div>
+
+            <div class="portal-grid">
+
+                <a href="#" class="portal-card">
+                    <div class="portal-title">热线介绍</div>
+                    <div class="portal-arrow">→</div>
+                </a>
+
+                <a href="#" class="portal-card">
+                    <div class="portal-title">工作动态</div>
+                    <div class="portal-arrow">→</div>
+                </a>
+
+                <a href="#" class="portal-card">
+                    <div class="portal-title">心理科普</div>
+                    <div class="portal-arrow">→</div>
+                </a>
+
+                <a href="#" class="portal-card">
+                    <div class="portal-title">资料中心</div>
+                    <div class="portal-arrow">→</div>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="page-container footer-inner">
+
+            <div class="footer-name">
+                深圳市心理援助热线
+            </div>
+
+            <div>
+                24小时心理援助服务
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

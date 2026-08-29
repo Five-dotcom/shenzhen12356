@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>聚焦“四化”目标｜深圳市心理援助热线</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                sans-serif;
+
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+
+        .topbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid #e6ecef;
+        }
+
+        .topbar-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #183d52;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-left: 58px;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #43515b;
+            padding: 28px 0 25px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #183d52;
+            border-bottom-color: #8baab8;
+        }
+
+        .nav a.active {
+            color: #183d52;
+            font-weight: 600;
+            border-bottom-color: #527f93;
+        }
+
+        .login-link {
+            margin-left: auto;
+            color: #8b969d;
+            font-size: 13px;
+        }
+
+        /* 文章 */
+
+        .article-wrap {
+            width: min(820px, 100%);
+            margin: 0 auto;
+            padding: 58px 0 90px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 34px;
+            color: #78909b;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #193f52;
+        }
+
+        .article-title {
+            margin: 0;
+            font-size: 36px;
+            line-height: 1.45;
+            color: #193f52;
+            font-weight: 650;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 22px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #dfe7ea;
+        }
+
+        .article-tag {
+            padding: 5px 10px;
+            border-radius: 6px;
+            background-color: #e8f0f3;
+            color: #52788a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .article-date {
+            font-size: 13px;
+            color: #98a3a8;
+        }
+
+        .article-body {
+            padding-top: 34px;
+            font-size: 17px;
+            line-height: 2;
+            color: #4e5e66;
+        }
+
+        .article-body p {
+            margin: 0 0 24px;
+        }
+
+        .article-body h2 {
+            margin: 42px 0 18px;
+            color: #193f52;
+            font-size: 23px;
+            font-weight: 650;
+        }
+
+        /* 以后插图可以使用 */
+
+        .article-image {
+            width: 100%;
+            margin: 34px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #e8eef1;
+        }
+
+        .article-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .article-footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #dfe7ea;
+        }
+
+        .article-footer a {
+            color: #66828f;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid #e1e8eb;
+            padding: 34px 0 42px;
+            color: #849198;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-name {
+            color: #61727b;
+        }
+
+        @media (max-width: 900px) {
+
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 18px 0;
+                gap: 16px;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                order: 3;
+                gap: 20px;
+                overflow-x: auto;
+            }
+
+            .nav a {
+                padding: 5px 0 10px;
+                white-space: nowrap;
+            }
+
+            .article-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <header class="topbar">
+
+        <div class="page-container topbar-inner">
+
+            <div class="brand">
+                深圳市心理援助热线
+            </div>
+
+            <nav class="nav">
+                <a href="../index.html">首页</a>
+                <a href="../about.html">热线介绍</a>
+                <a href="index.html" class="active">工作动态</a>
+                <a href="../science.html">心理科普</a>
+                <a href="#">资料中心</a>
+            </nav>
+
+            <a href="#" class="login-link">
+                内部登录
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <article class="article-wrap">
+
+            <a href="index.html" class="back-link">
+                ← 返回工作动态
+            </a>
+
+            <h1 class="article-title">
+                广东省深圳市热线聚焦“四化”目标，筑牢全民心理健康防护网
+            </h1>
+
+            <div class="article-meta">
+
+                <span class="article-tag">
+                    体系建设
+                </span>
+
+                <span class="article-date">
+                    2026年6月
+                </span>
+
+            </div>
+
+
+            <div class="article-body">
+
+                <p>
+                    深圳市持续推进12356心理援助热线建设，聚焦标准化、
+                    专业化、智能化、精细化目标，构建资源整合、专业支撑、
+                    联动联防、智慧赋能的发展模式，持续完善全市心理援助服务体系。
+                </p>
+
+                <h2>
+                    构建全域协同服务体系
+                </h2>
+
+                <p>
+                    在深圳市卫生健康委员会统筹下，深圳市精神卫生中心牵头推进
+                    市、区心理援助热线资源整合，逐步形成全市统一调度、
+                    资源集约共享、服务协同响应的热线服务网络。
+                    通过统一服务规范、优化业务流程和加强市区协作，
+                    进一步提升心理援助服务的规范化和一体化水平。
+                </p>
+
+                <h2>
+                    持续加强专业质量建设
+                </h2>
+
+                <p>
+                    热线持续完善咨询员准入、培训、督导及质量控制机制，
+                    通过专题培训、业务学习、案例督导和常态化质量监测，
+                    对服务态度、专业技能、流程规范和伦理要求等方面进行持续评估与改进，
+                    推动热线咨询员专业能力和服务质量稳步提升。
+                </p>
+
+                <h2>
+                    完善心理危机联动机制
+                </h2>
+
+                <p>
+                    深圳积极探索心理援助热线与应急管理体系之间的协同，
+                    推进热线与110报警平台联动，通过一键转接、三方通话等方式，
+                    提高心理危机事件识别、响应与处置效率，
+                    进一步筑牢心理危机干预安全防线。
+                </p>
+
+                <h2>
+                    探索数字技术赋能
+                </h2>
+
+                <p>
+                    在专业质量管理基础上，热线积极探索人工智能等数字技术的应用，
+                    推进AI智能质控方案建设，以专业人员判断与智能技术协同的方式，
+                    提升质量监测、案例复盘和专业反馈效率，
+                    为热线服务质量持续改进提供新的技术支持。
+                </p>
+
+            </div>
+
+
+            <div class="article-footer">
+
+                <a href="index.html">
+                    ← 返回工作动态
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="page-container footer-inner">
+
+            <div class="footer-name">
+                深圳市心理援助热线
+            </div>
+
+            <div>
+                24小时心理援助服务
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

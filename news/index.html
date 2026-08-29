@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作动态｜深圳市心理援助热线</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+
+        .topbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid #e6ecef;
+        }
+
+        .topbar-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #183d52;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-left: 58px;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #43515b;
+            padding: 28px 0 25px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #183d52;
+            border-bottom-color: #8baab8;
+        }
+
+        .nav a.active {
+            color: #183d52;
+            font-weight: 600;
+            border-bottom-color: #527f93;
+        }
+
+        .login-link {
+            margin-left: auto;
+            font-size: 13px;
+            color: #8b969d;
+        }
+
+        /* 页面主体 */
+
+        .content-wrap {
+            padding: 58px 0 80px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #193f52;
+            font-weight: 650;
+        }
+
+        .page-heading span {
+            color: #97a2a8;
+            font-size: 13px;
+        }
+
+        /* 动态列表 */
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .news-item {
+            background-color: white;
+            border: 1px solid #e2e9ec;
+            border-radius: 16px;
+            padding: 26px 28px;
+            min-height: 130px;
+            transition: 0.2s ease;
+        }
+
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(25, 60, 80, 0.06);
+            border-color: #d5e0e4;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #95a1a7;
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background-color: #e8f0f3;
+            color: #52788a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .news-title {
+            margin: 0 0 10px;
+            font-size: 20px;
+            color: #193f52;
+        }
+
+        .news-summary {
+            margin: 0;
+            color: #66757d;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .empty-item {
+            color: #a4afb4;
+        }
+
+        /* 分页 */
+
+        .pagination {
+            margin-top: 34px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pagination a {
+            min-width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #dfe7ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6b7a82;
+            background-color: white;
+            font-size: 14px;
+        }
+
+        .pagination a.active {
+            background-color: #527f93;
+            color: white;
+            border-color: #527f93;
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid #e1e8eb;
+            padding: 34px 0 42px;
+            color: #849198;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-name {
+            color: #61727b;
+        }
+
+        @media (max-width: 900px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 18px 0;
+                gap: 16px;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                order: 3;
+                gap: 20px;
+                overflow-x: auto;
+            }
+
+            .nav a {
+                padding: 5px 0 10px;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="page-container topbar-inner">
+
+            <div class="brand">深圳市心理援助热线</div>
+
+            <nav class="nav">
+                <a href="../index.html">首页</a>
+                <a href="../about.html">热线介绍</a>
+                <a href="index.html" class="active">工作动态</a>
+                <a href="../science.html">心理科普</a>
+                <a href="#">资料中心</a>
+            </nav>
+
+            <a href="#" class="login-link">内部登录</a>
+
+        </div>
+    </header>
+
+
+    <main class="page-container content-wrap">
+
+        <div class="page-heading">
+            <h1>工作动态</h1>
+            <span>最新发布</span>
+        </div>
+
+        <div class="news-list">
+
+            <a href="news-fourization.html" class="news-link">
+
+                <article class="news-item">
+
+                <div class="news-meta">
+                    <span class="news-tag">体系建设</span>
+                    <span>2026.06</span>
+                </div>
+
+                <h2 class="news-title">
+                    广东省深圳市热线聚焦“四化”目标，筑牢全民心理健康防护网
+                </h2>
+
+                <p class="news-summary">
+                    深圳持续推进12356心理援助热线标准化、专业化、智能化和精细化建设，
+                    完善市区协同服务体系、专业质量管理、高危联动机制及AI智能质控，
+                    提升热线整体服务能力。
+                </p>
+
+            </article>
+
+
+            <a href="news-integration.html" class="news-link">
+
+                <article class="news-item">
+
+                <div class="news-meta">
+                    <span class="news-tag">重要公告</span>
+                    <span>2026.05.28</span>
+                </div>
+
+                <h2 class="news-title">
+                    重要公告｜深圳市12356心理援助热线正式并入广东省12356心理援助热线
+                </h2>
+
+                <p class="news-summary">
+                    自2026年5月29日0时起，深圳市12356心理援助热线整体并入广东省12356心理援助热线，
+                    统一纳入省级平台一体化管理运营，热线号码及24小时服务方式保持不变。
+                </p>
+
+            </article>
+
+
+            <a href="news-2025-review.html" class="news-link">
+
+                <article class="news-item">
+
+                <div class="news-meta">
+                    <span class="news-tag">年度回顾</span>
+                    <span>2025.12</span>
+                </div>
+
+                <h2 class="news-title">
+                    先行者的答卷：深圳市12356心理援助热线的创新实践与路径探索
+                </h2>
+
+                <p class="news-summary">
+                    回顾深圳12356心理援助热线2025年度建设进展，包括“1+7”分布式服务网络、
+                    服务效能提升、专业队伍培养、常态化质量管理、全负荷压力测试、
+                    AI质控探索及110应急联动等重点工作。
+                </p>
+
+            </article>
+
+
+            <a href="news-training-11.html" class="news-link">
+
+                <article class="news-item">
+
+                <div class="news-meta">
+                    <span class="news-tag">培训督导</span>
+                    <span>2025.10.18</span>
+                </div>
+
+                <h2 class="news-title">
+                    第十一期深圳市12356心理援助热线暨危机干预培训班圆满举办
+                </h2>
+
+                <p class="news-summary">
+                    2025年10月16日至18日，第十一期深圳市12356心理援助热线暨危机干预培训班举办，
+                    市、区共70名热线咨询员参加，培训围绕心理咨询技术、热线建设及真实案例团体督导展开。
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="pagination">
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">→</a>
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="page-container footer-inner">
+
+            <div class="footer-name">
+                深圳市心理援助热线
+            </div>
+
+            <div>
+                24小时心理援助服务
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
