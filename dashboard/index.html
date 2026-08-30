@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>个人工作台｜深圳市心理援助热线</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                sans-serif;
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部 */
+
+        .topbar {
+            background-color: white;
+            border-bottom: 1px solid #e3eaed;
+        }
+
+        .topbar-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            color: #183d52;
+            font-size: 19px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .brand-small {
+            margin-left: 9px;
+            color: #9aa6ac;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .internal-nav {
+            display: flex;
+            gap: 28px;
+            margin-left: 55px;
+        }
+
+        .internal-nav a {
+            padding: 28px 0 24px;
+            border-bottom: 3px solid transparent;
+            color: #5e6c74;
+            font-size: 14px;
+        }
+
+        .internal-nav a.active {
+            color: #193f52;
+            border-bottom-color: #527f93;
+            font-weight: 600;
+        }
+
+        /* 用户区 */
+
+        .user-area {
+            position: relative;
+            margin-left: auto;
+        }
+
+        .user-button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #53646d;
+            padding: 12px 4px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .user-arrow {
+            color: #9aa6ac;
+            font-size: 11px;
+        }
+
+        .user-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 52px;
+            width: 150px;
+            padding: 7px;
+            background: white;
+            border: 1px solid #e0e7ea;
+            border-radius: 11px;
+            box-shadow: 0 12px 32px rgba(25, 60, 80, 0.10);
+            z-index: 20;
+        }
+
+        .user-menu.show {
+            display: block;
+        }
+
+        .user-menu a,
+        .user-menu button {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 7px;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            color: #5e6d75;
+            font-size: 13px;
+        }
+
+        .user-menu a:hover,
+        .user-menu button:hover {
+            background-color: #f3f6f7;
+        }
+
+        /* 主体 */
+
+        .dashboard {
+            padding: 52px 0 80px;
+        }
+
+        .welcome {
+            margin-bottom: 32px;
+        }
+
+        .welcome-label {
+            margin-bottom: 7px;
+            color: #8c999f;
+            font-size: 14px;
+        }
+
+        .welcome h1 {
+            margin: 0;
+            color: #193f52;
+            font-size: 30px;
+            font-weight: 650;
+        }
+
+        /* 公告 */
+
+        .announcement-card {
+            margin-bottom: 24px;
+            padding: 24px 28px;
+            background-color: white;
+            border: 1px solid #e2e9ec;
+            border-radius: 17px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .announcement-label {
+            color: #82949c;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .announcement-title {
+            color: #284b5c;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .announcement-date {
+            margin-top: 7px;
+            color: #9ca7ac;
+            font-size: 12px;
+        }
+
+        .detail-link {
+            color: #698793;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* 两个主模块 */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .module-card {
+            min-height: 390px;
+            padding: 30px;
+            background-color: white;
+            border: 1px solid #e2e9ec;
+            border-radius: 19px;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .module-title {
+            margin: 0;
+            color: #193f52;
+            font-size: 21px;
+            font-weight: 650;
+        }
+
+        .module-month {
+            margin-top: 7px;
+            color: #929fa5;
+            font-size: 13px;
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 14px;
+        }
+
+        .module-actions a,
+        .feedback-button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #76909c;
+            font-size: 13px;
+            padding: 0;
+        }
+
+        /* 工作量 */
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .metric {
+            padding: 18px;
+            background-color: #f5f8f9;
+            border-radius: 13px;
+        }
+
+        .metric-value {
+            color: #23495b;
+            font-size: 27px;
+            font-weight: 650;
+        }
+
+        .metric-unit {
+            margin-left: 3px;
+            color: #7c8c94;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .metric-label {
+            margin-top: 7px;
+            color: #7b898f;
+            font-size: 13px;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            padding-top: 15px;
+            border-top: 1px solid #e5ebed;
+        }
+
+        .summary-label {
+            color: #95a1a6;
+            font-size: 12px;
+        }
+
+        .summary-value {
+            margin-top: 6px;
+            color: #4f646f;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* 质控 */
+
+        .score-area {
+            padding: 16px 0 22px;
+        }
+
+        .score-number {
+            color: #193f52;
+            font-size: 64px;
+            line-height: 1;
+            font-weight: 650;
+        }
+
+        .score-unit {
+            margin-left: 5px;
+            color: #87979e;
+            font-size: 15px;
+        }
+
+        .score-message {
+            margin-top: 24px;
+            padding: 18px 20px;
+            background-color: #f2f6f7;
+            border-radius: 12px;
+            color: #5e717a;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .qc-date {
+            margin-top: 18px;
+            color: #9ca6ab;
+            font-size: 12px;
+        }
+
+        /* 加载和无数据 */
+
+        .loading {
+            color: #9aa6ac;
+        }
+
+        .empty-data {
+            color: #9aa6ac;
+            font-size: 14px;
+            padding: 30px 0;
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid #e1e8eb;
+            padding: 30px 0 38px;
+            color: #8a989f;
+            font-size: 12px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 900px) {
+
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 16px 0;
+            }
+
+            .internal-nav {
+                order: 3;
+                width: 100%;
+                margin-left: 0;
+                margin-top: 12px;
+                overflow-x: auto;
+            }
+
+            .internal-nav a {
+                padding: 8px 0 10px;
+                white-space: nowrap;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .announcement-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <header class="topbar">
+
+        <div class="page-container topbar-inner">
+
+            <div class="brand">
+                深圳市心理援助热线
+                <span class="brand-small">工作台</span>
+            </div>
+
+            <nav class="internal-nav">
+                <a href="index.html" class="active">工作台</a>
+                <a href="workload.html">我的工作量</a>
+                <a href="quality.html">我的质控</a>
+                <a href="announcements.html">内部公告</a>
+            </nav>
+
+            <div class="user-area">
+
+                <button class="user-button" id="user-button">
+                    <span class="user-name" id="user-name">
+                        加载中...
+                    </span>
+                    <span class="user-arrow">▼</span>
+                </button>
+
+                <div class="user-menu" id="user-menu">
+
+                    <a href="profile.html">
+                        个人资料
+                    </a>
+
+                    <button id="logout-button">
+                        退出登录
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container dashboard">
+
+        <div class="welcome">
+
+            <div class="welcome-label">
+                欢迎回来
+            </div>
+
+            <h1 id="welcome-name">
+                正在加载...
+            </h1>
+
+        </div>
+
+
+        <!-- 最新公告 -->
+
+        <section class="announcement-card">
+
+            <div>
+
+                <div class="announcement-label">
+                    最新公告
+                </div>
+
+                <div
+                    class="announcement-title"
+                    id="announcement-title"
+                >
+                    正在加载...
+                </div>
+
+                <div
+                    class="announcement-date"
+                    id="announcement-date"
+                ></div>
+
+            </div>
+
+            <a
+                href="announcements.html"
+                class="detail-link"
+            >
+                查看全部公告 →
+            </a>
+
+        </section>
+
+
+        <div class="main-grid">
+
+            <!-- 工作量 -->
+
+            <section class="module-card">
+
+                <div class="module-header">
+
+                    <div>
+                        <h2 class="module-title">
+                            工作量汇总
+                        </h2>
+
+                        <div
+                            class="module-month"
+                            id="work-month"
+                        >
+                            正在加载...
+                        </div>
+                    </div>
+
+                    <div class="module-actions">
+                        <a href="workload.html">
+                            查看详情
+                        </a>
+
+                        <button
+                            class="feedback-button"
+                            id="work-feedback-button"
+                        >
+                            数据反馈
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div id="work-content">
+
+                    <div class="metric-grid">
+
+                        <div class="metric">
+                            <div class="metric-value">
+                                <span id="monthly-shifts">—</span>
+                                <span class="metric-unit">班</span>
+                            </div>
+
+                            <div class="metric-label">
+                                本月值班
+                            </div>
+                        </div>
+
+
+                        <div class="metric">
+                            <div class="metric-value">
+                                <span id="monthly-calls">—</span>
+                                <span class="metric-unit">通</span>
+                            </div>
+
+                            <div class="metric-label">
+                                本月接听
+                            </div>
+                        </div>
+
+
+                        <div class="metric">
+                            <div class="metric-value">
+                                <span id="monthly-minutes">—</span>
+                            </div>
+
+                            <div class="metric-label">
+                                本月通话总时长
+                            </div>
+                        </div>
+
+
+                        <div class="metric">
+                            <div class="metric-value">
+                                <span id="average-minutes">—</span>
+                                <span class="metric-unit">分钟</span>
+                            </div>
+
+                            <div class="metric-label">
+                                平均通话时长
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <div class="summary-item">
+                            <div class="summary-label">
+                                本年度累计
+                            </div>
+
+                            <div
+                                class="summary-value"
+                                id="year-summary"
+                            >
+                                —
+                            </div>
+                        </div>
+
+
+                        <div class="summary-item">
+                            <div class="summary-label">
+                                历史累计
+                            </div>
+
+                            <div
+                                class="summary-value"
+                                id="history-summary"
+                            >
+                                —
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 质控 -->
+
+            <section class="module-card">
+
+                <div class="module-header">
+
+                    <div>
+                        <h2 class="module-title">
+                            质控结果
+                        </h2>
+
+                        <div
+                            class="module-month"
+                            id="quality-month"
+                        >
+                            正在加载...
+                        </div>
+                    </div>
+
+                    <div class="module-actions">
+                        <a href="quality.html">
+                            查看详情
+                        </a>
+
+                        <button
+                            class="feedback-button"
+                            id="quality-feedback-button"
+                        >
+                            结果反馈
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="score-area">
+
+                    <div>
+                        <span
+                            class="score-number"
+                            id="quality-score"
+                        >
+                            —
+                        </span>
+
+                        <span class="score-unit">
+                            分
+                        </span>
+                    </div>
+
+
+                    <div
+                        class="score-message"
+                        id="score-message"
+                    >
+                        正在加载质控结果...
+                    </div>
+
+
+                    <div
+                        class="qc-date"
+                        id="qc-date"
+                    ></div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="page-container footer-inner">
+
+            <div>
+                深圳市心理援助热线 · 内部工作平台
+            </div>
+
+            <a href="../index.html">
+                返回公开网站
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        const SUPABASE_URL =
+            "https://fqkvecapefuayicurtua.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_tjmeFlwHyXIWREH2Gz5Lsg_q10lbzkj";
+
+
+        const supabaseClient = supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+
+        let currentUser = null;
+
+
+        /* -------------------------
+           页面初始化
+        ------------------------- */
+
+        async function initializeDashboard() {
+
+            const {
+                data: { user },
+                error
+            } = await supabaseClient.auth.getUser();
+
+
+            if (error || !user) {
+
+                window.location.href = "../login.html";
+                return;
+
+            }
+
+
+            currentUser = user;
+
+
+            await Promise.all([
+                loadProfile(),
+                loadAnnouncement(),
+                loadWorkRecords(),
+                loadQualityRecord()
+            ]);
+
+        }
+
+
+        /* -------------------------
+           用户资料
+        ------------------------- */
+
+        async function loadProfile() {
+
+            const { data, error } = await supabaseClient
+                .from("profiles")
+                .select("name")
+                .eq("id", currentUser.id)
+                .single();
+
+
+            if (error || !data) {
+
+                console.error("读取个人资料失败：", error);
+
+                document.getElementById("user-name")
+                    .textContent = "咨询员";
+
+                document.getElementById("welcome-name")
+                    .textContent = "你好";
+
+                return;
+            }
+
+
+            document.getElementById("user-name")
+                .textContent = data.name;
+
+            document.getElementById("welcome-name")
+                .textContent = `你好，${data.name}`;
+
+        }
+
+
+        /* -------------------------
+           最新公告
+        ------------------------- */
+
+        async function loadAnnouncement() {
+
+            const { data, error } = await supabaseClient
+                .from("announcements")
+                .select("title, published_at")
+                .eq("is_active", true)
+                .order("published_at", {
+                    ascending: false
+                })
+                .limit(1);
+
+
+            if (error) {
+
+                console.error("读取公告失败：", error);
+
+                document.getElementById("announcement-title")
+                    .textContent = "公告读取失败";
+
+                return;
+            }
+
+
+            if (!data || data.length === 0) {
+
+                document.getElementById("announcement-title")
+                    .textContent = "暂无公告";
+
+                return;
+            }
+
+
+            const announcement = data[0];
+
+
+            document.getElementById("announcement-title")
+                .textContent = announcement.title;
+
+
+            document.getElementById("announcement-date")
+                .textContent =
+                formatDate(announcement.published_at);
+
+        }
+
+
+        /* -------------------------
+           工作量
+        ------------------------- */
+
+        async function loadWorkRecords() {
+
+            const { data, error } = await supabaseClient
+                .from("work_records")
+                .select(`
+                    year,
+                    month,
+                    morning_shifts,
+                    evening_shifts,
+                    night_shifts,
+                    call_count,
+                    total_minutes
+                `)
+                .order("year", {
+                    ascending: false
+                })
+                .order("month", {
+                    ascending: false
+                });
+
+
+            if (error) {
+
+                console.error("读取工作量失败：", error);
+
+                document.getElementById("work-month")
+                    .textContent = "数据读取失败";
+
+                return;
+            }
+
+
+            if (!data || data.length === 0) {
+
+                document.getElementById("work-month")
+                    .textContent = "暂无工作量数据";
+
+                return;
+            }
+
+
+            /* 最新月份 */
+
+            const latest = data[0];
+
+
+            document.getElementById("work-month")
+                .textContent =
+                `${latest.year}年${latest.month}月`;
+
+
+            const latestShifts =
+                Number(latest.morning_shifts || 0) +
+                Number(latest.evening_shifts || 0) +
+                Number(latest.night_shifts || 0);
+
+
+            const calls =
+                Number(latest.call_count || 0);
+
+
+            const minutes =
+                Number(latest.total_minutes || 0);
+
+
+            const average =
+                calls > 0
+                    ? (minutes / calls).toFixed(1)
+                    : "0";
+
+
+            document.getElementById("monthly-shifts")
+                .textContent = latestShifts;
+
+
+            document.getElementById("monthly-calls")
+                .textContent = calls;
+
+
+            document.getElementById("monthly-minutes")
+                .textContent =
+                formatMinutes(minutes);
+
+
+            document.getElementById("average-minutes")
+                .textContent = average;
+
+
+            /* 年度累计 */
+
+            const currentYear = latest.year;
+
+
+            const yearRecords =
+                data.filter(record =>
+                    record.year === currentYear
+                );
+
+
+            const yearTotals =
+                calculateWorkTotals(yearRecords);
+
+
+            document.getElementById("year-summary")
+                .textContent =
+                `${yearTotals.shifts}班 · ${yearTotals.calls}通`;
+
+
+            /* 历史累计 */
+
+            const historyTotals =
+                calculateWorkTotals(data);
+
+
+            document.getElementById("history-summary")
+                .textContent =
+                `${historyTotals.shifts}班 · ${historyTotals.calls}通`;
+
+        }
+
+
+        function calculateWorkTotals(records) {
+
+            let shifts = 0;
+            let calls = 0;
+            let minutes = 0;
+
+
+            records.forEach(record => {
+
+                shifts +=
+                    Number(record.morning_shifts || 0) +
+                    Number(record.evening_shifts || 0) +
+                    Number(record.night_shifts || 0);
+
+
+                calls +=
+                    Number(record.call_count || 0);
+
+
+                minutes +=
+                    Number(record.total_minutes || 0);
+
+            });
+
+
+            return {
+                shifts,
+                calls,
+                minutes
+            };
+
+        }
+
+
+        /* -------------------------
+           质控
+        ------------------------- */
+
+        async function loadQualityRecord() {
+
+            const { data, error } = await supabaseClient
+                .from("quality_records")
+                .select(`
+                    year,
+                    month,
+                    total_score,
+                    qc_date
+                `)
+                .order("year", {
+                    ascending: false
+                })
+                .order("month", {
+                    ascending: false
+                })
+                .limit(1);
+
+
+            if (error) {
+
+                console.error("读取质控失败：", error);
+
+                document.getElementById("quality-month")
+                    .textContent = "数据读取失败";
+
+                return;
+            }
+
+
+            if (!data || data.length === 0) {
+
+                document.getElementById("quality-month")
+                    .textContent = "暂无质控数据";
+
+                document.getElementById("score-message")
+                    .textContent =
+                    "目前暂无可显示的质控结果。";
+
+                return;
+            }
+
+
+            const record = data[0];
+
+            const score =
+                Number(record.total_score);
+
+
+            document.getElementById("quality-month")
+                .textContent =
+                `${record.year}年${record.month}月`;
+
+
+            document.getElementById("quality-score")
+                .textContent = score;
+
+
+            document.getElementById("score-message")
+                .textContent =
+                getScoreMessage(score);
+
+
+            if (record.qc_date) {
+
+                document.getElementById("qc-date")
+                    .textContent =
+                    `质控日期：${formatDate(record.qc_date)}`;
+
+            }
+
+        }
+
+
+        function getScoreMessage(score) {
+
+            if (score >= 90) {
+                return "表现优秀，专业服务较为稳定，继续保持。";
+            }
+
+            if (score >= 80) {
+                return "整体表现良好，继续巩固优势，并关注反馈中的提升方向。";
+            }
+
+            if (score >= 70) {
+                return "基本达到服务要求，建议结合本次反馈进一步加强相关能力。";
+            }
+
+            if (score >= 60) {
+                return "当前服务仍有较明显的提升空间，建议重点关注质控反馈并加强学习。";
+            }
+
+            if (score >= 50) {
+                return "部分关键环节需要进一步改善，建议结合反馈进行针对性学习与督导。";
+            }
+
+            return "本次质控未达到要求，请及时联系相关负责人并完成后续学习与改进。";
+
+        }
+
+
+        /* -------------------------
+           时间格式
+        ------------------------- */
+
+        function formatDate(dateString) {
+
+            const date = new Date(dateString);
+
+            return new Intl.DateTimeFormat(
+                "zh-CN",
+                {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit"
+                }
+            ).format(date);
+
+        }
+
+
+        function formatMinutes(totalMinutes) {
+
+            if (!totalMinutes) {
+                return "0分钟";
+            }
+
+
+            const hours =
+                Math.floor(totalMinutes / 60);
+
+            const minutes =
+                totalMinutes % 60;
+
+
+            if (hours === 0) {
+                return `${minutes}分钟`;
+            }
+
+
+            if (minutes === 0) {
+                return `${hours}小时`;
+            }
+
+
+            return `${hours}小时${minutes}分钟`;
+
+        }
+
+
+        /* -------------------------
+           用户菜单
+        ------------------------- */
+
+        const userButton =
+            document.getElementById("user-button");
+
+        const userMenu =
+            document.getElementById("user-menu");
+
+
+        userButton.addEventListener(
+            "click",
+            () => {
+
+                userMenu.classList.toggle("show");
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    !userButton.contains(event.target) &&
+                    !userMenu.contains(event.target)
+                ) {
+
+                    userMenu.classList.remove("show");
+
+                }
+
+            }
+        );
+
+
+        /* -------------------------
+           退出登录
+        ------------------------- */
+
+        document
+            .getElementById("logout-button")
+            .addEventListener(
+                "click",
+                async () => {
+
+                    await supabaseClient.auth.signOut();
+
+                    window.location.href =
+                        "../login.html";
+
+                }
+            );
+
+
+        /* -------------------------
+           暂时的反馈按钮
+        ------------------------- */
+
+        document
+            .getElementById("work-feedback-button")
+            .addEventListener(
+                "click",
+                () => {
+
+                    alert(
+                        "工作量数据反馈功能将在下一步加入。"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById("quality-feedback-button")
+            .addEventListener(
+                "click",
+                () => {
+
+                    alert(
+                        "质控结果反馈功能将在下一步加入。"
+                    );
+
+                }
+            );
+
+
+        /* 启动 */
+
+        initializeDashboard();
+
+    </script>
+
+</body>
+
+</html>
