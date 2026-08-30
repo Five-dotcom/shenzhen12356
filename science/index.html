@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>心理科普｜深圳市心理援助热线</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                sans-serif;
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+
+        .topbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid #e6ecef;
+        }
+
+        .topbar-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #183d52;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-left: 58px;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #43515b;
+            padding: 28px 0 25px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #183d52;
+            border-bottom-color: #8baab8;
+        }
+
+        .nav a.active {
+            color: #183d52;
+            font-weight: 600;
+            border-bottom-color: #527f93;
+        }
+
+        .login-link {
+            margin-left: auto;
+            font-size: 13px;
+            color: #8b969d;
+        }
+
+        /* 页面主体 */
+
+        .content-wrap {
+            padding: 58px 0 80px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #193f52;
+            font-weight: 650;
+        }
+
+        .page-heading p {
+            margin: 10px 0 0;
+            color: #839198;
+            font-size: 14px;
+        }
+
+        /* 推荐内容 */
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 58px;
+        }
+
+        .featured-card {
+            background-color: white;
+            border: 1px solid #e2e9ec;
+            border-radius: 18px;
+            min-height: 230px;
+            padding: 27px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.2s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(25, 60, 80, 0.07);
+            border-color: #d2dfe4;
+        }
+
+        .featured-label {
+            font-size: 12px;
+            color: #668897;
+            font-weight: 600;
+        }
+
+        .featured-title {
+            margin: 20px 0 12px;
+            font-size: 20px;
+            line-height: 1.55;
+            color: #193f52;
+        }
+
+        .featured-summary {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.75;
+            color: #6d7c84;
+        }
+
+        .featured-more {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #82969f;
+        }
+
+        /* 更多文章 */
+
+        .section-heading {
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #193f52;
+        }
+
+        .article-list {
+            background-color: white;
+            border: 1px solid #e2e9ec;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .article-item {
+            display: grid;
+            grid-template-columns: 1fr 90px;
+            gap: 30px;
+            padding: 25px 28px;
+            border-bottom: 1px solid #edf1f3;
+            transition: 0.2s ease;
+        }
+
+        .article-item:last-child {
+            border-bottom: none;
+        }
+
+        .article-item:hover {
+            background-color: #f8fafb;
+        }
+
+        .article-tag {
+            margin-bottom: 7px;
+            font-size: 12px;
+            color: #78939f;
+        }
+
+        .article-title {
+            margin: 0 0 8px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #193f52;
+        }
+
+        .article-summary {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #718087;
+        }
+
+        .article-arrow {
+            text-align: right;
+            color: #9ba7ac;
+            font-size: 18px;
+            align-self: center;
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid #e1e8eb;
+            padding: 34px 0 42px;
+            color: #849198;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 18px 0;
+                gap: 16px;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                order: 3;
+                gap: 20px;
+                overflow-x: auto;
+            }
+
+            .nav a {
+                padding: 5px 0 10px;
+                white-space: nowrap;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-item {
+                grid-template-columns: 1fr;
+            }
+
+            .article-arrow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="page-container topbar-inner">
+
+            <div class="brand">
+                深圳市心理援助热线
+            </div>
+
+            <nav class="nav">
+                <a href="../index.html">首页</a>
+                <a href="../about.html">热线介绍</a>
+                <a href="../news/index.html">工作动态</a>
+                <a href="index.html" class="active">心理科普</a>
+                <a href="#">资料中心</a>
+            </nav>
+
+            <a href="../login.html" class="login-link">
+                内部登录
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container content-wrap">
+
+        <div class="page-heading">
+            <h1>心理科普</h1>
+            <p>了解心理健康，也了解什么时候可以寻求帮助。</p>
+        </div>
+
+
+        <!-- 推荐内容 -->
+
+        <div class="featured-grid">
+
+            <a href="self-harm.html" class="featured-card">
+
+                <div>
+
+                    <div class="featured-label">
+                        危机应对
+                    </div>
+
+                    <h2 class="featured-title">
+                        出现自伤或轻生念头时，可以先做什么？
+                    </h2>
+
+                    <p class="featured-summary">
+                        当痛苦已经难以承受时，最重要的不是独自解决所有问题，
+                        而是先让自己处于更安全的环境，并及时与他人建立联系。
+                    </p>
+
+                </div>
+
+                <div class="featured-more">
+                    阅读全文 →
+                </div>
+
+            </a>
+
+
+            <a href="suicide-response.html" class="featured-card">
+
+                <div>
+
+                    <div class="featured-label">
+                        陪伴与支持
+                    </div>
+
+                    <h2 class="featured-title">
+                        朋友说“不想活了”，应该怎么回应？
+                    </h2>
+
+                    <p class="featured-summary">
+                        与其急着劝对方“想开一点”，更重要的是认真倾听，
+                        了解当前风险，并帮助对方获得进一步支持。
+                    </p>
+
+                </div>
+
+                <div class="featured-more">
+                    阅读全文 →
+                </div>
+
+            </a>
+
+
+            <a href="low-mood.html" class="featured-card">
+
+                <div>
+
+                    <div class="featured-label">
+                        情绪健康
+                    </div>
+
+                    <h2 class="featured-title">
+                        情绪低落到什么程度，需要寻求帮助？
+                    </h2>
+
+                    <p class="featured-summary">
+                        短暂的低落很常见，但如果情绪持续影响睡眠、工作、
+                        学习和生活，就值得认真关注。
+                    </p>
+
+                </div>
+
+                <div class="featured-more">
+                    阅读全文 →
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- 更多内容 -->
+
+        <div class="section-heading">
+            <h2>更多内容</h2>
+        </div>
+
+
+        <div class="article-list">
+
+            <a href="anxiety.html" class="article-item">
+
+                <div>
+                    <div class="article-tag">
+                        焦虑与压力
+                    </div>
+
+                    <h3 class="article-title">
+                        总是焦虑、停不下来，可能发生了什么？
+                    </h3>
+
+                    <p class="article-summary">
+                        焦虑本身并不一定是问题，但持续处于高度警觉，
+                        可能意味着身心正在承受过多压力。
+                    </p>
+                </div>
+
+                <div class="article-arrow">
+                    →
+                </div>
+
+            </a>
+
+
+            <a href="support-others.html" class="article-item">
+
+                <div>
+                    <div class="article-tag">
+                        陪伴与支持
+                    </div>
+
+                    <h3 class="article-title">
+                        身边的人情绪崩溃时，怎么陪伴更合适？
+                    </h3>
+
+                    <p class="article-summary">
+                        陪伴不一定意味着解决问题，有时候稳定地待在对方身边，
+                        本身就是重要的支持。
+                    </p>
+                </div>
+
+                <div class="article-arrow">
+                    →
+                </div>
+
+            </a>
+
+
+            <a href="hotline-help.html" class="article-item">
+
+                <div>
+                    <div class="article-tag">
+                        心理援助
+                    </div>
+
+                    <h3 class="article-title">
+                        心理援助热线能提供什么帮助？
+                    </h3>
+
+                    <p class="article-summary">
+                        心理援助热线提供即时、短程的心理支持、情绪疏导、
+                        危机干预和相关求助信息。
+                    </p>
+                </div>
+
+                <div class="article-arrow">
+                    →
+                </div>
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="page-container footer-inner">
+
+            <div>
+                深圳市心理援助热线
+            </div>
+
+            <div>
+                24小时心理援助服务
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

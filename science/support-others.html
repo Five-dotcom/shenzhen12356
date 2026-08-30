@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>情绪低落到什么程度，需要寻求帮助？｜深圳市心理援助热线</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                sans-serif;
+            background-color: #f4f7f9;
+            color: #24323d;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+
+        .topbar {
+            background-color: white;
+            border-bottom: 1px solid #e6ecef;
+        }
+
+        .topbar-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #183d52;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            margin-left: 58px;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #43515b;
+            padding: 28px 0 25px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav a.active {
+            color: #183d52;
+            font-weight: 600;
+            border-bottom-color: #527f93;
+        }
+
+        .login-link {
+            margin-left: auto;
+            font-size: 13px;
+            color: #8b969d;
+        }
+
+        /* 正文 */
+
+        .article-wrap {
+            width: min(820px, 100%);
+            margin: 0 auto;
+            padding: 58px 0 90px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 32px;
+            color: #78909b;
+            font-size: 14px;
+        }
+
+        .article-category {
+            margin-bottom: 13px;
+            color: #73909d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .article-title {
+            margin: 0;
+            font-size: 36px;
+            line-height: 1.45;
+            color: #193f52;
+            font-weight: 650;
+        }
+
+        .article-line {
+            margin: 28px 0 32px;
+            height: 1px;
+            background-color: #dfe7ea;
+        }
+
+        .article-body {
+            color: #4e5e66;
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        .article-body p {
+            margin: 0 0 24px;
+        }
+
+        .article-body h2 {
+            margin: 38px 0 15px;
+            color: #193f52;
+            font-size: 22px;
+        }
+
+        .help-box {
+            margin-top: 36px;
+            padding: 22px 24px;
+            background-color: #eaf1f3;
+            border-radius: 13px;
+            color: #536771;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Footer */
+
+        .footer {
+            border-top: 1px solid #e1e8eb;
+            padding: 34px 0 42px;
+            color: #849198;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 900px) {
+            .topbar-inner {
+                flex-wrap: wrap;
+                padding: 18px 0;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+                order: 3;
+                overflow-x: auto;
+            }
+
+            .article-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <header class="topbar">
+
+        <div class="page-container topbar-inner">
+
+            <div class="brand">
+                深圳市心理援助热线
+            </div>
+
+            <nav class="nav">
+                <a href="../index.html">首页</a>
+                <a href="../about.html">热线介绍</a>
+                <a href="../news/index.html">工作动态</a>
+                <a href="index.html" class="active">心理科普</a>
+                <a href="#">资料中心</a>
+            </nav>
+
+            <a href="../login.html" class="login-link">
+                内部登录
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <article class="article-wrap">
+
+            <a href="index.html" class="back-link">
+                ← 返回心理科普
+            </a>
+
+            <div class="article-category">
+                情绪健康
+            </div>
+
+            <h1 class="article-title">
+                身边的人情绪崩溃时，怎么陪伴更合适？
+            </h1>
+
+            <div class="article-line"></div>
+
+
+            <div class="article-body">
+
+                <p>
+                    当一个人哭泣、崩溃或反复诉说痛苦时，身边的人常会本能地想赶紧解决问题。
+                    但很多时候，对方最需要的并不是一个立即有效的答案，
+                    而是有人愿意认真听见正在发生什么。
+                </p>
+
+                <h2>先理解，再建议</h2>
+
+                <p>
+                    可以先问：“最近发生了什么？”“现在最难受的是什么？”
+                    而不是马上说“你不要想那么多”“这没什么大不了”。
+                    被理解能够帮助一个人从强烈情绪中逐渐稳定下来。
+                </p>
+
+                <h2>不必承担解决一切的责任</h2>
+
+                <p>
+                    陪伴并不意味着你必须成为治疗师。
+                    如果问题已经超出自己能够处理的范围，可以陪对方一起寻找专业帮助，
+                    而不是独自承担所有压力。
+                </p>
+
+                <h2>如果涉及安全风险，要直接询问</h2>
+
+                <p>
+                    当对方出现明显绝望、告别行为、自伤或轻生表达时，
+                    可以直接询问是否有伤害自己的想法。
+                    直接询问并不会“提醒”一个人去自杀，反而能够帮助了解真实风险。
+                </p>
+
+                <div class="help-box">
+                    如果你不知道应该如何帮助正在经历心理危机的亲友，
+                    也可以拨打12356心理援助热线寻求专业建议。
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="page-container footer-inner">
+
+            <div>
+                深圳市心理援助热线
+            </div>
+
+            <div>
+                24小时心理援助服务
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

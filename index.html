@@ -360,6 +360,55 @@
             font-size: 13px;
         }
         
+        /* 首页心理科普 */
+
+        .home-science-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .home-science-card {
+            min-height: 190px;
+            background-color: white;
+            border: 1px solid #e4eaed;
+            border-radius: 18px;
+            padding: 25px;
+            transition: 0.2s ease;
+        }
+
+        .home-science-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(25, 60, 80, 0.07);
+        }
+
+        .home-science-tag {
+            margin-bottom: 13px;
+            color: #78949f;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .home-science-card h3 {
+            margin: 0 0 12px;
+            color: #193f52;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .home-science-card p {
+            margin: 0;
+            color: #728087;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        @media (max-width: 900px) {
+            .home-science-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
         /* 导航入口 */
 
         .portal-grid {
@@ -478,7 +527,7 @@
                 <a href="index.html" class="active">首页</a>
                 <a href="about.html">热线介绍</a>
                 <a href="news/index.html">工作动态</a>
-                <a href="science.html">心理科普</a>
+                <a href="science/index.html">心理科普</a>
                 <a href="#">资料中心</a>
             </nav>
 
@@ -613,10 +662,64 @@
 
             <div class="section-heading">
                 <h2>心理科普</h2>
-                <a href="#">更多 →</a>
+                <a href="science/index.html">更多 →</a>
             </div>
 
-            <div class="empty-panel"></div>
+            <div class="home-science-grid">
+
+                <a href="science/low-mood.html" class="home-science-card">
+
+                    <div class="home-science-tag">
+                        情绪健康
+                    </div>
+
+                    <h3>
+                        情绪低落到什么程度，需要寻求帮助？
+                    </h3>
+
+                    <p>
+                        当情绪持续影响睡眠、工作和生活，
+                        就值得认真关注并考虑寻求支持。
+                    </p>
+
+                </a>
+
+
+                <a href="science/suicide-response.html" class="home-science-card">
+
+                    <div class="home-science-tag">
+                        陪伴与支持
+                    </div>
+
+                    <h3>
+                        朋友说“不想活了”，应该怎么回应？
+                    </h3>
+
+                    <p>
+                        认真倾听、了解风险，并帮助对方获得进一步支持。
+                    </p>
+
+                </a>
+
+
+                <a href="science/hotline-help.html" class="home-science-card">
+
+                    <div class="home-science-tag">
+                        心理援助
+                    </div>
+
+                    <h3>
+                        心理援助热线能提供什么帮助？
+                    </h3>
+
+                    <p>
+                        了解心理援助热线可以提供的支持，
+                        以及它与长期心理治疗的区别。
+                    </p>
+
+                </a>
+
+            </div>
 
         </section>
 
